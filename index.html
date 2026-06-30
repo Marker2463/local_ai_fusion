@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Cross-Engine Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans h-screen flex overflow-hidden">
+
+    <div class="w-[450px] bg-slate-950 border-r border-slate-800 flex flex-col h-full shadow-2xl">
+        <div class="p-4 border-b border-slate-800 bg-slate-950/60 flex justify-between items-center">
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">LM Studio Experts</h2>
+                <p class="text-[10px] text-slate-500 mt-0.5">Fast, localized brainstorming matrix</p>
+            </div>
+            <span class="text-[10px] bg-purple-950 border border-purple-800 text-purple-300 px-1.5 py-0.5 rounded font-mono">Port 1234</span>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950/40">
+            <div id="card-nemotron" class="border border-slate-800 rounded-xl p-3 bg-slate-900/30 transition-all duration-300">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 mb-2">
+                    <span class="text-xs font-semibold text-purple-400 font-mono">nemotron-3-nano-4b</span>
+                    <span class="indicator text-[10px] uppercase text-slate-600 font-medium">Idle</span>
+                </div>
+                <div class="content text-xs text-slate-400 max-h-32 overflow-y-auto leading-relaxed whitespace-pre-wrap">Waiting for prompt...</div>
+            </div>
+
+            <div id="card-gemma" class="border border-slate-800 rounded-xl p-3 bg-slate-900/30 transition-all duration-300">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 mb-2">
+                    <span class="text-xs font-semibold text-emerald-400 font-mono">gemma-4-e2b</span>
+                    <span class="indicator text-[10px] uppercase text-slate-600 font-medium">Idle</span>
+                </div>
+                <div class="content text-xs text-slate-400 max-h-32 overflow-y-auto leading-relaxed whitespace-pre-wrap">Waiting for prompt...</div>
+            </div>
+
+            <div id="card-qwen" class="border border-slate-800 rounded-xl p-3 bg-slate-900/30 transition-all duration-300">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 mb-2">
+                    <span class="text-xs font-semibold text-cyan-400 font-mono">qwen3-1.7b</span>
+                    <span class="indicator text-[10px] uppercase text-slate-600 font-medium">Idle</span>
+                </div>
+                <div class="content text-xs text-slate-400 max-h-32 overflow-y-auto leading-relaxed whitespace-pre-wrap">Waiting for prompt...</div>
+            </div>
+
+            <div id="card-liquid" class="border border-slate-800 rounded-xl p-3 bg-slate-900/30 transition-all duration-300">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-1.5 mb-2">
+                    <span class="text-xs font-semibold text-amber-400 font-mono">lfm2.5-1.2b</span>
+                    <span class="indicator text-[10px] uppercase text-slate-600 font-medium">Idle</span>
+                </div>
+                <div class="content text-xs text-slate-400 max-h-32 overflow-y-auto leading-relaxed whitespace-pre-wrap">Waiting for prompt...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col h-full bg-slate-900">
+        <header class="h-14 border-b border-slate-800 px-6 flex items-center justify-between bg-slate-900/50 backdrop-blur">
+            <div class="flex items-center gap-3">
+                <h1 class="font-semibold text-sm text-slate-200 tracking-tight">Supreme Evaluation Workspace</h1>
+                <span class="text-[10px] bg-orange-950 border border-orange-800/60 text-orange-300 px-2 py-0.5 rounded font-mono">OLLAMA JUDGE: deepseek-r1:8b</span>
+            </div>
+            <div id="status-indicator" class="text-xs text-slate-400 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Dual-Server Active
+            </div>
+        </header>
+
+        <div id="chat-window" class="flex-1 overflow-y-auto p-6 space-y-6 max-w-3xl w-full mx-auto">
+            <div id="welcome-message" class="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto space-y-3 pt-32">
+                <div class="w-10 h-10 rounded-xl bg-orange-600/10 border border-orange-500/20 flex items-center justify-center text-md">⚡</div>
+                <h2 class="text-sm font-medium text-slate-200">Hybrid Multi-Engine Sandbox</h2>
+                <p class="text-xs text-slate-400 leading-relaxed">Ensure LM Studio is serving on port 1234, and Ollama is active on port 11434 with deepseek-r1:8b downloaded.</p>
+            </div>
+        </div>
+
+        <footer class="p-6 border-t border-slate-800 bg-slate-900/40">
+            <div class="max-w-3xl w-full mx-auto relative">
+                <textarea id="user-input" rows="1" placeholder="Query the cross-server matrix..." 
+                    class="w-full bg-slate-950 border border-slate-800 focus:border-slate-700 rounded-xl py-3.5 pl-4 pr-12 text-sm text-slate-200 placeholder-slate-500 focus:outline-none resize-none transition-colors"></textarea>
+                <button id="send-btn" class="absolute right-3 bottom-3 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-30" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const statusIndicator = document.getElementById('status-indicator');
+
+        const cardMap = {
+            "nvidia/nemotron-3-nano-4b": "card-nemotron",
+            "google/gemma-4-e2b": "card-gemma",
+            "qwen/qwen3-1.7b": "card-qwen",
+            "liquid/lfm2.5-1.2b": "card-liquid"
+        };
+
+        userInput.addEventListener('input', () => {
+            userInput.style.height = 'auto';
+            userInput.style.height = `${Math.min(userInput.scrollHeight, 200)}px`;
+            sendBtn.disabled = !userInput.value.trim();
+        });
+
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !sendBtn.disabled) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function clearSideCards() {
+            Object.values(cardMap).forEach(cardId => {
+                const card = document.getElementById(cardId);
+                card.querySelector('.content').innerText = "Queued for execution loop...";
+                card.querySelector('.indicator').innerText = "Queued";
+                card.querySelector('.indicator').className = "indicator text-[10px] uppercase text-slate-500 font-medium";
+                card.className = "border border-slate-800 rounded-xl p-3 bg-slate-900/30 transition-all duration-300";
+            });
+        }
+
+        function updateCardState(model, stage, payloadText = null) {
+            const cardId = cardMap[model];
+            if (!cardId) return;
+            const card = document.getElementById(cardId);
+            const indicator = card.querySelector('.indicator');
+            const contentBox = card.querySelector('.content');
+
+            if (stage === 'processing') {
+                card.className = "border border-purple-500/40 rounded-xl p-3 bg-purple-950/10 transition-all duration-300 shadow-lg";
+                indicator.innerText = "Running";
+                indicator.className = "indicator text-[10px] uppercase text-purple-400 font-bold animate-pulse";
+            } else if (stage === 'done') {
+                card.className = "border border-slate-800 rounded-xl p-3 bg-slate-900/50 transition-all duration-300";
+                indicator.innerText = "Complete";
+                indicator.className = "indicator text-[10px] uppercase text-emerald-400 font-semibold";
+                if (payloadText) contentBox.innerText = payloadText;
+            }
+        }
+
+        function sendMessage() {
+            const prompt = userInput.value.trim();
+            if (!prompt) return;
+
+            if (welcomeMessage) welcomeMessage.remove();
+
+            appendMessage('user', prompt);
+            clearSideCards();
+            
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            sendBtn.disabled = true;
+
+            const assistantMessageId = appendMessage('assistant', `
+                <div class="flex items-center gap-3 text-slate-400 text-xs animate-pulse" id="judge-waiting-loader">
+                    <svg class="animate-spin h-3.5 w-3.5 text-orange-400" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Initializing hybrid pipeline...</span>
+                </div>
+            `);
+
+            const eventSource = new EventSource(`/api/stream-fusion?prompt=${encodeURIComponent(prompt)}`);
+
+            eventSource.addEventListener('status', (e) => {
+                const data = JSON.parse(e.data);
+                if (data.stage === 'processing') {
+                    updateCardState(data.model, 'processing');
+                    statusIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span> [${data.engine}] Active: ${data.model}`;
+                    document.getElementById('judge-waiting-loader').querySelector('span').innerText = `Running expert via ${data.engine}: ${data.model}...`;
+                } else if (data.stage === 'judging') {
+                    statusIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span> [${data.engine}] Thinking via DeepSeek 8B...`;
+                    document.getElementById('judge-waiting-loader').querySelector('span').innerText = `Ollama: deepseek-r1:8b is inspecting expert data & executing reasoning chain...`;
+                }
+            });
+
+            eventSource.addEventListener('expert_done', (e) => {
+                const data = JSON.parse(e.data);
+                updateCardState(data.model, 'done', data.text);
+            });
+
+            eventSource.addEventListener('judge_done', (e) => {
+                const data = JSON.parse(e.data);
+                const targetBox = document.getElementById(assistantMessageId);
+                targetBox.innerHTML = data.text.replace(/\n/g, '<br>');
+                
+                eventSource.close();
+                statusIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Dual-Server Active`;
+                chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+            });
+
+            eventSource.onerror = (err) => {
+                eventSource.close();
+                document.getElementById(assistantMessageId).innerHTML = `❌ Hybrid Stream Broken. Verify LM Studio (Port 1234) and Ollama (Port 11434) are simultaneously listening.`;
+                statusIndicator.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Pipeline Error`;
+            };
+        }
+
+        function appendMessage(sender, text) {
+            const messageId = `msg-${Date.now()}`;
+            const isUser = sender === 'user';
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+            
+            messageWrapper.innerHTML = `
+                <div class="max-w-xl px-4 py-3 rounded-xl text-xs leading-relaxed ${
+                    isUser 
+                        ? 'bg-indigo-600 text-white rounded-br-none shadow-md' 
+                        : 'bg-slate-800 text-slate-200 border border-slate-800 rounded-bl-none'
+                }" id="${messageId}">
+                    ${isUser ? text.replace(/\n/g, '<br>') : text}
+                </div>
+            `;
+            
+            chatWindow.appendChild(messageWrapper);
+            chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+            return messageId;
+        }
+    </script>
+</body>
+</html>

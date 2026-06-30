@@ -1,0 +1,20 @@
+# 1. Specify your source model
+FROM deepseek-r1:8b
+
+# 2. Hardware and Performance Allocations
+# GPU Offload: Sets exactly 35 layers to your graphics engine
+PARAMETER num_gpu 99             
+
+# CPU Thread Pool Size: Maps to your 8-core Ryzen 7
+PARAMETER num_thread 7          
+
+# 3. Batch Ingestion and Prediction Sizing
+PARAMETER num_batch 64       
+# Evaluation Batch Size (Ollama uses powers of 2; 128 is closest to 123)
+# Note: Physical Batch Size and Max Concurrent Predictions are handled dynamically by Ollama's server backend
+
+# 4. Memory and Cache Management
+# Sets your active context window size
+PARAMETER num_ctx 4096         
+# Note: Ollama automatically turns ON "use_mmap" and "Keep Model in Memory" by default unless system RAM is full.
+# KV Cache offloading to GPU is automatically managed by the 'num_gpu' distribution.
